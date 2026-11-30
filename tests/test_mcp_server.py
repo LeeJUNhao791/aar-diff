@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import hashlib
-import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -62,9 +61,12 @@ class McpAdapterContractTest(unittest.TestCase):
             new_aar: hashlib.sha256(new_aar.read_bytes()).hexdigest(),
         }
 
-        prev_cwd = Path.cwd()
-        os.chdir(self.tmp)
-        try:
+        orig_run = subprocess.run
+        with patch.object(
+            server.subprocess,
+            "run",
+            side_effect=lambda *args, **kwargs: orig_run(*args, cwd=self.tmp, **kwargs),
+        ):
             res_ok = server.aar_diff_compare("--baseline.aar", "--baseline.aar")
             self.assertEqual(res_ok.exit_code, 0)
             self.assertEqual(res_ok.report["status"], "compatible")
@@ -76,8 +78,6 @@ class McpAdapterContractTest(unittest.TestCase):
             res_invalid = server.aar_diff_compare("--baseline.aar", "missing.aar")
             self.assertEqual(res_invalid.exit_code, 2)
             self.assertEqual(res_invalid.report["status"], "invalid")
-        finally:
-            os.chdir(prev_cwd)
 
         # Read-only guarantee: no new files created and input hashes identical
         self.assertEqual({p.name for p in self.tmp.iterdir()}, {"--baseline.aar", "candidate.aar"})
