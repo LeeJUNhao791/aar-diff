@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">aar-diff 4-Dimensional Binary Compatibility Summary (Synthetic Illustration)</title>
+  <desc id="desc">Illustrative synthetic output card comparing vendor-sdk-1.2.0.aar and vendor-sdk-1.3.0-rc1.aar across JVM API, Native JNI symbols, 16 KB ELF64 page alignment, and AndroidManifest.xml.</desc>
+
+  <rect width="960" height="540" rx="14" fill="#0f172a"/>
+  <rect x="16" y="16" width="928" height="508" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="16" y="16" width="928" height="72" rx="10" fill="#1e293b"/>
+  <rect x="16" y="72" width="928" height="16" fill="#1e293b"/>
+  <text x="40" y="48" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#f8fafc">aar-diff</text>
+  <text x="132" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#94a3b8">vendor-sdk-1.2.0.aar  -&gt;  vendor-sdk-1.3.0-rc1.aar</text>
+  <text x="40" y="71" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" fill="#94a3b8">4-Dimension Static Compatibility Audit · Synthetic Illustrative Output</text>
+
+  <!-- Verdict Pill -->
+  <rect x="758" y="33" width="162" height="34" rx="17" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5"/>
+  <circle cx="778" cy="50" r="5" fill="#f87171"/>
+  <text x="792" y="55" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#fecaca">BREAKING · EXIT 1</text>
+
+  <!-- Card 1: JVM API -->
+  <g transform="translate(36 108)">
+    <rect width="432" height="176" rx="8" fill="#0b1220" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="20" y="32" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">1. JVM Public API</text>
+    <text x="20" y="51" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">classes.jar (0xCAFEBABE bytecode)</text>
+    <rect x="322" y="16" width="90" height="24" rx="12" fill="#7f1d1d"/>
+    <text x="367" y="32" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#fecaca">BREAKING</text>
+    <line x1="20" y1="64" x2="412" y2="64" stroke="#1e293b"/>
+    <text x="20" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#fca5a5">- METHOD_SIGNATURE_CHANGED</text>
+    <text x="28" y="111" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#cbd5e1">com/example/Sdk.scan(String)I -&gt; (String;Z)I</text>
+    <text x="20" y="137" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#fca5a5">- REMOVED_PUBLIC_METHOD</text>
+    <text x="28" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#cbd5e1">com/example/Sdk.legacyReset()V</text>
+  </g>
+
+  <!-- Card 2: Native & JNI -->
+  <g transform="translate(492 108)">
+    <rect width="432" height="176" rx="8" fill="#0b1220" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="20" y="32" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">2. Native &amp; JNI Symbols</text>
+    <text x="20" y="51" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">jni/&lt;abi&gt;/*.so (.dynsym / .dynstr)</text>
+    <rect x="322" y="16" width="90" height="24" rx="12" fill="#7f1d1d"/>
+    <text x="367" y="32" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#fecaca">BREAKING</text>
+    <line x1="20" y1="64" x2="412" y2="64" stroke="#1e293b"/>
+    <text x="20" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#fca5a5">- REMOVED_JNI_SYMBOL</text>
+    <text x="28" y="111" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#cbd5e1">arm64-v8a/libdevice.so: Java_com_example_Sdk_scan</text>
+    <text x="20" y="137" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#86efac">+ JNI_OnLoad preserved (arm64-v8a, x86_64)</text>
+    <text x="20" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#94a3b8">ABIs: [arm64-v8a, x86_64] unchanged</text>
+  </g>
+
+  <!-- Card 3: 16 KB Page Size -->
+  <g transform="translate(36 300)">
+    <rect width="432" height="176" rx="8" fill="#0b1220" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="20" y="32" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">3. 16 KB Page Alignment</text>
+    <text x="20" y="51" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">ELF64 PT_LOAD p_align &amp; congruence</text>
+    <rect x="322" y="16" width="90" height="24" rx="12" fill="#7f1d1d"/>
+    <text x="367" y="32" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#fecaca">BREAKING</text>
+    <line x1="20" y1="64" x2="412" y2="64" stroke="#1e293b"/>
+    <text x="20" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#fca5a5">- PAGE_SIZE_16KB_REGRESSION</text>
+    <text x="28" y="111" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#cbd5e1">arm64-v8a/libdevice.so: p_align 16384 -&gt; 4096</text>
+    <text x="20" y="137" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#86efac">+ x86_64/libdevice.so: p_align 16384 (compliant)</text>
+    <text x="20" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#94a3b8">(p_offset - p_vaddr) % 16384 verified</text>
+  </g>
+
+  <!-- Card 4: AndroidManifest -->
+  <g transform="translate(492 300)">
+    <rect width="432" height="176" rx="8" fill="#0b1220" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="20" y="32" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#f1f5f9">4. AndroidManifest.xml</text>
+    <text x="20" y="51" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">Permissions, exported components, SDK shifts</text>
+    <rect x="322" y="16" width="90" height="24" rx="12" fill="#7f1d1d"/>
+    <text x="367" y="32" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#fecaca">BREAKING</text>
+    <line x1="20" y1="64" x2="412" y2="64" stroke="#1e293b"/>
+    <text x="20" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#fca5a5">- ADDED_PERMISSION</text>
+    <text x="28" y="111" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#cbd5e1">android.permission.ACCESS_FINE_LOCATION</text>
+    <text x="20" y="137" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#fde68a">! TARGET_SDK_SHIFTED: 34 -&gt; 35 (warning)</text>
+    <text x="20" y="158" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#94a3b8">minSdk 24 -&gt; 24 · 0 new exported="true"</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="40" y="505" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#64748b">Python 3.11+ stdlib only · Static binary comparison does not certify runtime behavior, R8 keep rules, or real-device execution.</text>
+</svg>

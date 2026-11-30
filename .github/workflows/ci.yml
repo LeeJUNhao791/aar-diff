@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: Core stdlib (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Run unit test suite (Python 3.11 stdlib only)
+        run: python -B -m unittest discover -s tests -v
+      - name: Run CLI smoke checks (exit 0, exit 1, --out write & exit 2 refusal)
+        run: |
+          python -c "import json, pathlib, subprocess, sys, tempfile; from aar_diff.classfile import ACC_PUBLIC; from tests.fixtures import build_archive, build_class_bytes, build_elf_so, build_jar_bytes, build_manifest_xml; d = pathlib.Path(tempfile.mkdtemp()); old_a = d / 'old.aar'; new_a = d / 'new.aar'; brk_a = d / 'brk.aar'; so16 = build_elf_so(is_64=True, machine=183, p_align=16384, symbols=(('JNI_OnLoad',1,2,0,1), ('Java_com_example_Sdk_init',1,2,0,1))); so4 = build_elf_so(is_64=True, machine=183, p_align=4096, symbols=(('JNI_OnLoad',1,2,0,1),)); mf = build_manifest_xml(permissions=('android.permission.INTERNET',)); c1 = build_class_bytes('com/example/Sdk', methods=(('init','()V',ACC_PUBLIC),)); build_archive(old_a, {'AndroidManifest.xml': mf, 'classes.jar': build_jar_bytes({'com/example/Sdk.class': c1}), 'jni/arm64-v8a/libd.so': so16}); build_archive(new_a, {'AndroidManifest.xml': mf, 'classes.jar': build_jar_bytes({'com/example/Sdk.class': c1}), 'jni/arm64-v8a/libd.so': so16}); build_archive(brk_a, {'AndroidManifest.xml': mf, 'classes.jar': build_jar_bytes({'com/example/Sdk.class': c1}), 'jni/arm64-v8a/libd.so': so4}); out = d / 'rep'; r0 = subprocess.run([sys.executable, '-B', '-m', 'aar_diff', str(old_a), str(new_a), '--out', str(out)], capture_output=True, text=True); assert r0.returncode == 0 and (out / 'report.json').is_file() and (out / 'report.md').is_file(); r1 = subprocess.run([sys.executable, '-B', '-m', 'aar_diff', str(old_a), str(brk_a)], capture_output=True, text=True); assert r1.returncode == 1 and json.loads(r1.stdout)['status'] == 'breaking'; r2 = subprocess.run([sys.executable, '-B', '-m', 'aar_diff', str(old_a), str(new_a), '--out', str(out)], capture_output=True, text=True); assert r2.returncode == 2 and not r2.stdout and json.loads(r2.stderr)['error']['code'] == 'E_OUTPUT_EXISTS'"
+
+  mcp-optional:
+    name: Optional MCP adapter (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-mcp.txt
+      - run: python -B -c "import server; c = server.get_tool_contract(); assert c['mcp_installed'] and server.mcp is not None"
+      - run: python -B -m unittest discover -s tests -v
