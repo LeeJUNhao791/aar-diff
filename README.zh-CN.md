@@ -66,7 +66,7 @@ python -m aar_diff old.aar new.aar --allow-permission-additions --out diff-repor
   run: python -m aar_diff baseline.aar candidate.aar --out diff-report
 ```
 
-退出码 `1` 会自动阻断流水线，并可将 `diff-report/report.md` 与 `diff-report/report.json` 作为 PR 审查证据归档。
+退出码 `1` 会使该 CI 步骤失败。此示例只在 runner 上写入报告；若要保留 PR 审核证据，需要另加带 `if: always()` 的产物上传步骤，上传 `diff-report/report.md` 和 `diff-report/report.json`。
 
 ## 可选只读 MCP 适配器
 
