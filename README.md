@@ -66,7 +66,7 @@ See [docs/design/contract.md](docs/design/contract.md) for the full input-limit 
   run: python -m aar_diff baseline.aar candidate.aar --out diff-report
 ```
 
-Exit code `1` fails the CI job automatically while uploading `diff-report/report.md` and `diff-report/report.json` as PR review evidence.
+Exit code `1` fails the CI step. This snippet writes reports to the runner only; add a separate artifact-upload step with `if: always()` to retain `diff-report/report.md` and `diff-report/report.json` for PR review.
 
 ## Optional Read-Only MCP Adapter
 
