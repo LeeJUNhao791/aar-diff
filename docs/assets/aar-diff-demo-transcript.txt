@@ -1,0 +1,648 @@
+# aar-diff v0.1.0-preview.1 — Offline CLI Execution Transcript
+# Provenance: Executed locally via `python -B -m aar_diff` (Python 3.11.4 stdlib) against synthetic archives built with tests.fixtures.
+# Boundary: Synthetic offline replay only (static binary diff; not a real Gradle/NDK release or device run).
+# Redactions: Host-specific paths (if any) redacted to <TMP_DIR>/<USER_HOME>; relative archive filenames used in cwd.
+
+=== 1/3 Breaking 4-dimensional AAR diff (JVM API + JNI + 16 KB + Manifest) ===
+$ python -B -m aar_diff vendor-sdk-1.2.0.aar vendor-sdk-1.3.0-rc1.aar --out diff-report
+{
+  "schema_version": 1,
+  "tool": "aar-diff",
+  "tool_version": "0.1.0-preview.1",
+  "status": "breaking",
+  "exit_code": 1,
+  "inputs": {
+    "old": {
+      "path": "vendor-sdk-1.2.0.aar",
+      "archive_type": "aar",
+      "sha256": "e24a7b75f8751672e36223e906ee610c4ec28dd90907b1e541edb2cdac7d8292",
+      "size_bytes": 1248
+    },
+    "new": {
+      "path": "vendor-sdk-1.3.0-rc1.aar",
+      "archive_type": "aar",
+      "sha256": "7a824f84eaa09d070154f33c8b5746504d5bd23a5ff8b95870418237708b0c2c",
+      "size_bytes": 1245
+    }
+  },
+  "options": {
+    "allow_permission_additions": false
+  },
+  "summary": {
+    "breaking_count": 5,
+    "warning_count": 1,
+    "additive_count": 1,
+    "dimensions": {
+      "jvm_api": "breaking",
+      "native_jni": "breaking",
+      "page_size_16kb": "breaking",
+      "manifest": "breaking"
+    }
+  },
+  "breaking_changes": [
+    {
+      "dimension": "jvm_api",
+      "code": "METHOD_SIGNATURE_CHANGED",
+      "subject": "com/example/Sdk.scan:(Ljava/lang/String;)I",
+      "message": "Method signature changed for com/example/Sdk.scan: (Ljava/lang/String;)I -> (Ljava/lang/String;Z)I.",
+      "details": {
+        "class": "com/example/Sdk",
+        "name": "scan",
+        "descriptor": "(Ljava/lang/String;)I",
+        "visibility": "public",
+        "static": false,
+        "old_descriptor": "(Ljava/lang/String;)I",
+        "candidate_new_descriptors": [
+          "(Ljava/lang/String;Z)I"
+        ]
+      }
+    },
+    {
+      "dimension": "jvm_api",
+      "code": "REMOVED_PUBLIC_METHOD",
+      "subject": "com/example/Sdk.legacyReset:()V",
+      "message": "Exported public method com/example/Sdk.legacyReset()V was removed.",
+      "details": {
+        "class": "com/example/Sdk",
+        "name": "legacyReset",
+        "descriptor": "()V",
+        "visibility": "public",
+        "static": false,
+        "reason": "removed"
+      }
+    },
+    {
+      "dimension": "manifest",
+      "code": "ADDED_PERMISSION",
+      "subject": "android.permission.ACCESS_FINE_LOCATION",
+      "message": "Manifest added new <uses-permission> android.permission.ACCESS_FINE_LOCATION.",
+      "details": {
+        "permission": "android.permission.ACCESS_FINE_LOCATION"
+      }
+    },
+    {
+      "dimension": "native_jni",
+      "code": "REMOVED_JNI_SYMBOL",
+      "subject": "arm64-v8a/libdevice.so:Java_com_example_Sdk_scan",
+      "message": "Exported JNI symbol Java_com_example_Sdk_scan was removed from arm64-v8a/libdevice.so.",
+      "details": {
+        "abi": "arm64-v8a",
+        "library": "libdevice.so",
+        "symbol": "Java_com_example_Sdk_scan"
+      }
+    },
+    {
+      "dimension": "page_size_16kb",
+      "code": "PAGE_SIZE_16KB_REGRESSION",
+      "subject": "arm64-v8a/libdevice.so",
+      "message": "16 KB alignment regression in arm64-v8a/libdevice.so: PT_LOAD p_align regressed 16384 -> 4096.",
+      "details": {
+        "abi": "arm64-v8a",
+        "library": "libdevice.so",
+        "entry": "jni/arm64-v8a/libdevice.so",
+        "old_min_align": 16384,
+        "new_min_align": 4096,
+        "issues": [
+          {
+            "segment_index": 0,
+            "p_align": 4096,
+            "p_offset": 0,
+            "p_vaddr": 0,
+            "required_align": 16384
+          }
+        ]
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "dimension": "manifest",
+      "code": "TARGET_SDK_SHIFTED",
+      "subject": "targetSdkVersion",
+      "message": "targetSdkVersion shifted from 34 to 35.",
+      "details": {
+        "old": 34,
+        "new": 35
+      }
+    }
+  ],
+  "dimensions": {
+    "jvm_api": {
+      "status": "breaking",
+      "note": null,
+      "old_sources": [
+        "classes.jar"
+      ],
+      "new_sources": [
+        "classes.jar"
+      ],
+      "old_dex_files": [],
+      "new_dex_files": [],
+      "old_public_class_count": 1,
+      "new_public_class_count": 1,
+      "removed_classes": [],
+      "added_classes": [],
+      "removed_methods": [
+        {
+          "class": "com/example/Sdk",
+          "name": "legacyReset",
+          "descriptor": "()V",
+          "visibility": "public",
+          "static": false,
+          "reason": "removed"
+        }
+      ],
+      "signature_changed_methods": [
+        {
+          "class": "com/example/Sdk",
+          "name": "scan",
+          "descriptor": "(Ljava/lang/String;)I",
+          "visibility": "public",
+          "static": false,
+          "old_descriptor": "(Ljava/lang/String;)I",
+          "candidate_new_descriptors": [
+            "(Ljava/lang/String;Z)I"
+          ]
+        }
+      ],
+      "added_methods": [
+        {
+          "class": "com/example/Sdk",
+          "name": "scan",
+          "descriptor": "(Ljava/lang/String;Z)I",
+          "visibility": "public",
+          "static": false
+        }
+      ],
+      "removed_fields": [],
+      "changed_fields": [],
+      "added_fields": [],
+      "class_modifier_changes": []
+    },
+    "native_jni": {
+      "status": "breaking",
+      "old_abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "new_abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "removed_abis": [],
+      "added_abis": [],
+      "removed_libraries": [],
+      "added_libraries": [],
+      "removed_jni_symbols": [
+        {
+          "abi": "arm64-v8a",
+          "library": "libdevice.so",
+          "symbol": "Java_com_example_Sdk_scan"
+        }
+      ],
+      "added_jni_symbols": [],
+      "removed_exported_symbols": [],
+      "added_exported_symbols": [],
+      "abi_mismatches": [],
+      "libraries": {
+        "old": [
+          {
+            "entry": "jni/arm64-v8a/libdevice.so",
+            "abi": "arm64-v8a",
+            "library": "libdevice.so",
+            "detected_abi": "arm64-v8a",
+            "elf_class": 64,
+            "section_headers_present": true,
+            "jni_symbols": [
+              "JNI_OnLoad",
+              "Java_com_example_Sdk_init",
+              "Java_com_example_Sdk_scan"
+            ],
+            "exported_function_count": 3
+          },
+          {
+            "entry": "jni/x86_64/libdevice.so",
+            "abi": "x86_64",
+            "library": "libdevice.so",
+            "detected_abi": "x86_64",
+            "elf_class": 64,
+            "section_headers_present": true,
+            "jni_symbols": [
+              "JNI_OnLoad",
+              "Java_com_example_Sdk_init",
+              "Java_com_example_Sdk_scan"
+            ],
+            "exported_function_count": 3
+          }
+        ],
+        "new": [
+          {
+            "entry": "jni/arm64-v8a/libdevice.so",
+            "abi": "arm64-v8a",
+            "library": "libdevice.so",
+            "detected_abi": "arm64-v8a",
+            "elf_class": 64,
+            "section_headers_present": true,
+            "jni_symbols": [
+              "JNI_OnLoad",
+              "Java_com_example_Sdk_init"
+            ],
+            "exported_function_count": 2
+          },
+          {
+            "entry": "jni/x86_64/libdevice.so",
+            "abi": "x86_64",
+            "library": "libdevice.so",
+            "detected_abi": "x86_64",
+            "elf_class": 64,
+            "section_headers_present": true,
+            "jni_symbols": [
+              "JNI_OnLoad",
+              "Java_com_example_Sdk_init",
+              "Java_com_example_Sdk_scan"
+            ],
+            "exported_function_count": 3
+          }
+        ]
+      }
+    },
+    "page_size_16kb": {
+      "status": "breaking",
+      "note": null,
+      "page_size_bytes": 16384,
+      "regressions": [
+        {
+          "abi": "arm64-v8a",
+          "library": "libdevice.so",
+          "entry": "jni/arm64-v8a/libdevice.so",
+          "old_min_align": 16384,
+          "new_min_align": 4096,
+          "issues": [
+            {
+              "segment_index": 0,
+              "p_align": 4096,
+              "p_offset": 0,
+              "p_vaddr": 0,
+              "required_align": 16384
+            }
+          ]
+        }
+      ],
+      "new_unaligned_libraries": [],
+      "preexisting_unaligned": [],
+      "improved_libraries": [],
+      "libraries": {
+        "old": [
+          {
+            "entry": "jni/arm64-v8a/libdevice.so",
+            "abi": "arm64-v8a",
+            "library": "libdevice.so",
+            "elf_class": 64,
+            "min_pt_load_align": 16384,
+            "pt_load_count": 1,
+            "aligned_16kb": true,
+            "alignment_issues": []
+          },
+          {
+            "entry": "jni/x86_64/libdevice.so",
+            "abi": "x86_64",
+            "library": "libdevice.so",
+            "elf_class": 64,
+            "min_pt_load_align": 16384,
+            "pt_load_count": 1,
+            "aligned_16kb": true,
+            "alignment_issues": []
+          }
+        ],
+        "new": [
+          {
+            "entry": "jni/arm64-v8a/libdevice.so",
+            "abi": "arm64-v8a",
+            "library": "libdevice.so",
+            "elf_class": 64,
+            "min_pt_load_align": 4096,
+            "pt_load_count": 1,
+            "aligned_16kb": false,
+            "alignment_issues": [
+              {
+                "segment_index": 0,
+                "p_align": 4096,
+                "p_offset": 0,
+                "p_vaddr": 0,
+                "required_align": 16384
+              }
+            ]
+          },
+          {
+            "entry": "jni/x86_64/libdevice.so",
+            "abi": "x86_64",
+            "library": "libdevice.so",
+            "elf_class": 64,
+            "min_pt_load_align": 16384,
+            "pt_load_count": 1,
+            "aligned_16kb": true,
+            "alignment_issues": []
+          }
+        ]
+      }
+    },
+    "manifest": {
+      "status": "breaking",
+      "old_format": "xml",
+      "new_format": "xml",
+      "old_package": "com.example.sdk",
+      "new_package": "com.example.sdk",
+      "sdk_versions": {
+        "old": {
+          "min_sdk": 24,
+          "target_sdk": 34,
+          "max_sdk": null
+        },
+        "new": {
+          "min_sdk": 24,
+          "target_sdk": 35,
+          "max_sdk": null
+        },
+        "min_sdk_increased": false,
+        "target_sdk_shifted": true
+      },
+      "added_permissions": [
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "removed_permissions": [],
+      "added_exported_components": [],
+      "removed_exported_components": []
+    }
+  },
+  "scope_limits": [
+    "Static binary diff only: compatible status does not verify runtime execution, JNI RegisterNatives bindings, ProGuard/R8 keep rules, or device acceptance."
+  ]
+}
+[exit_code=1]
+
+=== 2/3 Compatible additive AAR upgrade ===
+$ python -B -m aar_diff vendor-sdk-1.2.0.aar vendor-sdk-1.2.1.aar
+{
+  "schema_version": 1,
+  "tool": "aar-diff",
+  "tool_version": "0.1.0-preview.1",
+  "status": "compatible",
+  "exit_code": 0,
+  "inputs": {
+    "old": {
+      "path": "vendor-sdk-1.2.0.aar",
+      "archive_type": "aar",
+      "sha256": "e24a7b75f8751672e36223e906ee610c4ec28dd90907b1e541edb2cdac7d8292",
+      "size_bytes": 1248
+    },
+    "new": {
+      "path": "vendor-sdk-1.2.1.aar",
+      "archive_type": "aar",
+      "sha256": "f22aaca97101f2fbaace6ebe355b59449163e64a6c703b6a1f05a55847c5353c",
+      "size_bytes": 1401
+    }
+  },
+  "options": {
+    "allow_permission_additions": false
+  },
+  "summary": {
+    "breaking_count": 0,
+    "warning_count": 0,
+    "additive_count": 4,
+    "dimensions": {
+      "jvm_api": "compatible",
+      "native_jni": "compatible",
+      "page_size_16kb": "compatible",
+      "manifest": "compatible"
+    }
+  },
+  "breaking_changes": [],
+  "warnings": [],
+  "dimensions": {
+    "jvm_api": {
+      "status": "compatible",
+      "note": null,
+      "old_sources": [
+        "classes.jar"
+      ],
+      "new_sources": [
+        "classes.jar"
+      ],
+      "old_dex_files": [],
+      "new_dex_files": [],
+      "old_public_class_count": 1,
+      "new_public_class_count": 2,
+      "removed_classes": [],
+      "added_classes": [
+        "com/example/Helper"
+      ],
+      "removed_methods": [],
+      "signature_changed_methods": [],
+      "added_methods": [
+        {
+          "class": "com/example/Sdk",
+          "name": "scanV2",
+          "descriptor": "(Ljava/lang/String;I)I",
+          "visibility": "public",
+          "static": false
+        }
+      ],
+      "removed_fields": [],
+      "changed_fields": [],
+      "added_fields": [],
+      "class_modifier_changes": []
+    },
+    "native_jni": {
+      "status": "compatible",
+      "old_abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "new_abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "removed_abis": [],
+      "added_abis": [],
+      "removed_libraries": [],
+      "added_libraries": [],
+      "removed_jni_symbols": [],
+      "added_jni_symbols": [
+        {
+          "abi": "arm64-v8a",
+          "library": "libdevice.so",
+          "symbol": "Java_com_example_Sdk_scanV2"
+        },
+        {
+          "abi": "x86_64",
+          "library": "libdevice.so",
+          "symbol": "Java_com_example_Sdk_scanV2"
+        }
+      ],
+      "removed_exported_symbols": [],
+      "added_exported_symbols": [],
+      "abi_mismatches": [],
+      "libraries": {
+        "old": [
+          {
+            "entry": "jni/arm64-v8a/libdevice.so",
+            "abi": "arm64-v8a",
+            "library": "libdevice.so",
+            "detected_abi": "arm64-v8a",
+            "elf_class": 64,
+            "section_headers_present": true,
+            "jni_symbols": [
+              "JNI_OnLoad",
+              "Java_com_example_Sdk_init",
+              "Java_com_example_Sdk_scan"
+            ],
+            "exported_function_count": 3
+          },
+          {
+            "entry": "jni/x86_64/libdevice.so",
+            "abi": "x86_64",
+            "library": "libdevice.so",
+            "detected_abi": "x86_64",
+            "elf_class": 64,
+            "section_headers_present": true,
+            "jni_symbols": [
+              "JNI_OnLoad",
+              "Java_com_example_Sdk_init",
+              "Java_com_example_Sdk_scan"
+            ],
+            "exported_function_count": 3
+          }
+        ],
+        "new": [
+          {
+            "entry": "jni/arm64-v8a/libdevice.so",
+            "abi": "arm64-v8a",
+            "library": "libdevice.so",
+            "detected_abi": "arm64-v8a",
+            "elf_class": 64,
+            "section_headers_present": true,
+            "jni_symbols": [
+              "JNI_OnLoad",
+              "Java_com_example_Sdk_init",
+              "Java_com_example_Sdk_scan",
+              "Java_com_example_Sdk_scanV2"
+            ],
+            "exported_function_count": 4
+          },
+          {
+            "entry": "jni/x86_64/libdevice.so",
+            "abi": "x86_64",
+            "library": "libdevice.so",
+            "detected_abi": "x86_64",
+            "elf_class": 64,
+            "section_headers_present": true,
+            "jni_symbols": [
+              "JNI_OnLoad",
+              "Java_com_example_Sdk_init",
+              "Java_com_example_Sdk_scan",
+              "Java_com_example_Sdk_scanV2"
+            ],
+            "exported_function_count": 4
+          }
+        ]
+      }
+    },
+    "page_size_16kb": {
+      "status": "compatible",
+      "note": null,
+      "page_size_bytes": 16384,
+      "regressions": [],
+      "new_unaligned_libraries": [],
+      "preexisting_unaligned": [],
+      "improved_libraries": [],
+      "libraries": {
+        "old": [
+          {
+            "entry": "jni/arm64-v8a/libdevice.so",
+            "abi": "arm64-v8a",
+            "library": "libdevice.so",
+            "elf_class": 64,
+            "min_pt_load_align": 16384,
+            "pt_load_count": 1,
+            "aligned_16kb": true,
+            "alignment_issues": []
+          },
+          {
+            "entry": "jni/x86_64/libdevice.so",
+            "abi": "x86_64",
+            "library": "libdevice.so",
+            "elf_class": 64,
+            "min_pt_load_align": 16384,
+            "pt_load_count": 1,
+            "aligned_16kb": true,
+            "alignment_issues": []
+          }
+        ],
+        "new": [
+          {
+            "entry": "jni/arm64-v8a/libdevice.so",
+            "abi": "arm64-v8a",
+            "library": "libdevice.so",
+            "elf_class": 64,
+            "min_pt_load_align": 16384,
+            "pt_load_count": 1,
+            "aligned_16kb": true,
+            "alignment_issues": []
+          },
+          {
+            "entry": "jni/x86_64/libdevice.so",
+            "abi": "x86_64",
+            "library": "libdevice.so",
+            "elf_class": 64,
+            "min_pt_load_align": 16384,
+            "pt_load_count": 1,
+            "aligned_16kb": true,
+            "alignment_issues": []
+          }
+        ]
+      }
+    },
+    "manifest": {
+      "status": "compatible",
+      "old_format": "xml",
+      "new_format": "xml",
+      "old_package": "com.example.sdk",
+      "new_package": "com.example.sdk",
+      "sdk_versions": {
+        "old": {
+          "min_sdk": 24,
+          "target_sdk": 34,
+          "max_sdk": null
+        },
+        "new": {
+          "min_sdk": 24,
+          "target_sdk": 34,
+          "max_sdk": null
+        },
+        "min_sdk_increased": false,
+        "target_sdk_shifted": false
+      },
+      "added_permissions": [],
+      "removed_permissions": [],
+      "added_exported_components": [],
+      "removed_exported_components": []
+    }
+  },
+  "scope_limits": [
+    "Static binary diff only: compatible status does not verify runtime execution, JNI RegisterNatives bindings, ProGuard/R8 keep rules, or device acceptance."
+  ]
+}
+[exit_code=0]
+
+=== 3/3 Create-only guard: refuse overwriting existing --out directory ===
+$ python -B -m aar_diff vendor-sdk-1.2.0.aar vendor-sdk-1.2.1.aar --out diff-report
+[stderr]
+{
+  "status": "invalid",
+  "error": {
+    "code": "E_OUTPUT_EXISTS",
+    "message": "Output directory already exists and will not be overwritten: diff-report",
+    "location": "diff-report"
+  }
+}
+[exit_code=2]

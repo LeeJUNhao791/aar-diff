@@ -12,6 +12,10 @@ Zero-dependency **Python 3.11+ standard-library** compatibility auditor for Andr
 
 *Illustrative synthetic example showing all four diff dimensions and deterministic exit code `1` on breaking changes.*
 
+![15-second offline CLI replay of aar-diff running a breaking 4-dimensional diff (exit 1), compatible additive upgrade (exit 0), and create-only guard (exit 2) on synthetic archives](docs/assets/aar-diff-demo.gif)
+
+*Edited 15-second terminal replay rendered from real offline `python -B -m aar_diff` runs on synthetic fixtures built with [tests/fixtures.py](tests/fixtures.py) (not a real Gradle/NDK release or device recording). See the [sanitized transcript](docs/assets/aar-diff-demo-transcript.txt) and [renderer script](docs/assets/render_demo.py).*
+
 ## Why `aar-diff`
 
 Vendor Android SDK drops and internal AAR upgrades often pass compilation while breaking downstream apps at runtime or failing Google Play compliance:

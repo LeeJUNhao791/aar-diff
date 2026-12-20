@@ -12,6 +12,10 @@
 
 *上图为合成示例输出，展示四个审计维度的破坏性变更检测及退出码 `1`。*
 
+![aar-diff 15 秒离线 CLI 演示：合成归档四维破坏性变更（退出码 1）、兼容增量升级（退出码 0）及只新建输出目录守卫（退出码 2）](docs/assets/aar-diff-demo.gif)
+
+*编辑后的 15 秒终端回放，渲染自针对 [tests/fixtures.py](tests/fixtures.py) 合成夹具的真实离线 `python -B -m aar_diff` 运行结果（非真实 Gradle/NDK 产物或真机录制）。详见[脱敏完整输出](docs/assets/aar-diff-demo-transcript.txt)与[渲染脚本](docs/assets/render_demo.py)。*
+
 ## 为什么需要 `aar-diff`
 
 第三方 SDK 交付或内部 AAR 升级经常在编译期悄无声息地引入运行时或上架合规风险：
