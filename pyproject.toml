@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aar-diff"
+version = "0.1.0"
+description = "Zero-dependency Python 3.11+ static compatibility auditor for Android AAR, APK, and JAR releases across JVM public APIs, native ABI/JNI symbols, 16 KB ELF64 page alignment, and AndroidManifest.xml."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+  {name = "LeeJUNhao791"}
+]
+keywords = ["android", "aar", "apk", "jar", "jni", "elf", "16kb", "compatibility", "ci"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.scripts]
+aar-diff = "aar_diff.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/LeeJUNhao791/aar-diff"
+Repository = "https://github.com/LeeJUNhao791/aar-diff"
+Issues = "https://github.com/LeeJUNhao791/aar-diff/issues"
+
+[tool.setuptools.packages.find]
+include = ["aar_diff*"]

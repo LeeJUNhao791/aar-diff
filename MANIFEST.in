@@ -1,0 +1,4 @@
+include LICENSE README.md README.zh-CN.md CHANGELOG.md SKILL.md server.py requirements-mcp.txt
+include docs/design/contract.md
+recursive-include tests *.py
+global-exclude __pycache__ *.py[cod]

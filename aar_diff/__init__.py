@@ -8,7 +8,7 @@ from .errors import (
     AarDiffError,
 )
 
-__version__ = "0.1.0-preview.1"
+__version__ = "0.1.0"
 
 __all__ = [
     "AarDiffError",

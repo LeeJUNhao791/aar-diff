@@ -3,10 +3,12 @@
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/LeeJUNhao791/aar-diff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/aar-diff/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/aar-diff?include_prereleases)](https://github.com/LeeJUNhao791/aar-diff/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/aar-diff)](https://github.com/LeeJUNhao791/aar-diff/releases/latest)
 [![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 零第三方依赖的 **Python 3.11+ 标准库** Android `.aar` / `.apk` / `.jar` 四维兼容性静态审计工具，覆盖 **JVM 公开 API**、**Native ABI 与 JNI 符号**、**16 KB ELF64 页对齐** 以及 **`AndroidManifest.xml` 变更**。
+
+> 稳定版 [**v0.1.0**](https://github.com/LeeJUNhao791/aar-diff/releases/tag/v0.1.0)：GitHub 标签 `v0.1.0` 与 `pyproject.toml` 中的 `0.1.0` 一致；`aar-diff --version` 输出 `aar-diff 0.1.0`（发布至 PyPI 后可通过 `pip install aar-diff` 安装）。参见 [CHANGELOG.md](CHANGELOG.md)。
 
 ![aar-diff 四维二进制兼容性摘要示意图（合成示例）](docs/assets/aar-diff-demo.svg)
 
@@ -29,7 +31,7 @@
 
 ## 快速开始
 
-确保 `PATH` 中已安装 Python 3.11+，在仓库根目录直接运行：
+确保 `PATH` 中已安装 Python 3.11+，在仓库根目录直接运行（或执行 `pip install --no-deps -e .`；发布至 PyPI 后可执行 `pip install aar-diff`）：
 
 ```sh
 # 将确定性 JSON 报告输出到标准输出

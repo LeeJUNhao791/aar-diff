@@ -119,7 +119,7 @@ def compare_archives(
     new_path: str | Path,
     *,
     allow_permission_additions: bool = False,
-    tool_version: str = "0.1.0-preview.1",
+    tool_version: str = "0.1.0",
 ) -> dict[str, Any]:
     """Run the 4-dimensional compatibility audit comparing old_path -> new_path."""
     old_snap = inspect_archive(old_path)

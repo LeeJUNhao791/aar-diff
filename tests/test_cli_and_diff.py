@@ -426,3 +426,15 @@ class CliAndDiffIntegrationTest(unittest.TestCase):
         res_evil = self._run_cli(str(old_aar), str(evil_aar))
         self.assertEqual(res_evil.returncode, 2)
         self.assertEqual(json.loads(res_evil.stderr)["error"]["code"], "E_INVALID_ARCHIVE")
+
+    def test_version_flag_matches_package_and_default_tool_version(self) -> None:
+        import inspect
+        import aar_diff
+        from aar_diff.diff import compare_archives
+
+        res = self._run_cli("--version")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(res.stdout.strip(), f"aar-diff {aar_diff.__version__}")
+        self.assertEqual(aar_diff.__version__, "0.1.0")
+        default_ver = inspect.signature(compare_archives).parameters["tool_version"].default
+        self.assertEqual(default_ver, aar_diff.__version__)

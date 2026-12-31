@@ -3,10 +3,12 @@
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 [![CI](https://github.com/LeeJUNhao791/aar-diff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/LeeJUNhao791/aar-diff/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/aar-diff?include_prereleases)](https://github.com/LeeJUNhao791/aar-diff/releases)
+[![Release](https://img.shields.io/github/v/release/LeeJUNhao791/aar-diff)](https://github.com/LeeJUNhao791/aar-diff/releases/latest)
 [![MIT License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Zero-dependency **Python 3.11+ standard-library** compatibility auditor for Android `.aar`, `.apk`, and `.jar` releases across **JVM public APIs**, **native ABI & JNI symbols**, **16 KB ELF64 page alignment**, and **`AndroidManifest.xml`**.
+
+> Stable release [**v0.1.0**](https://github.com/LeeJUNhao791/aar-diff/releases/tag/v0.1.0): GitHub tag `v0.1.0` matches `pyproject.toml` `0.1.0`; `aar-diff --version` prints `aar-diff 0.1.0` (`pip install aar-diff` once published to PyPI). See [CHANGELOG.md](CHANGELOG.md).
 
 ![aar-diff 4-dimensional binary compatibility summary card (synthetic illustration)](docs/assets/aar-diff-demo.svg)
 
@@ -29,7 +31,7 @@ Vendor Android SDK drops and internal AAR upgrades often pass compilation while 
 
 ## Quick Start
 
-Requires Python 3.11+ on your `PATH`. Clone the repository and run directly from the repo root:
+Requires Python 3.11+ on your `PATH`. Clone the repository and run directly from the repo root (or `pip install --no-deps -e .`; `pip install aar-diff` once published):
 
 ```sh
 # Stream deterministic JSON report to stdout

@@ -1,6 +1,6 @@
 # aar-diff Design Contract
 
-Status: Baseline design contract for `v0.1.0-preview.1`.
+Status: Baseline design contract for `v0.1.0`.
 
 ## 1. Purpose and Scope
 
